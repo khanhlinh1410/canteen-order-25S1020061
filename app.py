@@ -46,9 +46,35 @@ def xem_gio_hang():
                 break
 
     return tong_tien
-
 def thanh_toan(tien_khach_dua):
-    pass
+    if not isinstance(tien_khach_dua, (int, float)):
+        return -1
+    if not gio_hang:
+        return -1
+
+    tong_tien = 0
+
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                tong_tien += item["gia"] * so_luong
+                break
+
+    tien_phai_tra = tong_tien + PHI_DONG_GOI
+
+    if tien_khach_dua < tien_phai_tra:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                item["con_lai"] -= so_luong
+                break
+
+    tien_thua = tien_khach_dua - tien_phai_tra
+    gio_hang.clear()
+
+    return tien_thua
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
