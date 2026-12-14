@@ -9,7 +9,27 @@ mon = [
 gio_hang = {}
 
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    mon_tim_thay = None
+
+    for item in mon:
+        if item["ma"] == ma_mon:
+            mon_tim_thay = item
+            break
+
+    if mon_tim_thay is None:
+        return False
+
+    if not isinstance(so_luong, int) or so_luong <= 0:
+        return False
+
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+
+    if so_luong_moi > mon_tim_thay["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
+
+    return True
 
 def xem_gio_hang():
     pass
