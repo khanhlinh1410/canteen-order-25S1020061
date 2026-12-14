@@ -19,7 +19,7 @@ def them_vao_gio(ma_mon, so_luong):
     if mon_tim_thay is None:
         return False
 
-    if so_luong <= 0:
+    if not isinstance(so_luong, int) or so_luong <= 0:
         return False
 
     so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
