@@ -32,7 +32,17 @@ def them_vao_gio(ma_mon, so_luong):
     return True
 
 def xem_gio_hang():
-    pass
+    tong_tien = 0
+
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                thanh_tien = item["gia"] * so_luong
+                print(f"{item['ten']} - So luong: {so_luong} - Thanh tien: {thanh_tien} VND")
+                tong_tien += thanh_tien
+                break
+
+    return tong_tien
 
 def thanh_toan(tien_khach_dua):
     pass
