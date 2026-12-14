@@ -47,6 +47,8 @@ def xem_gio_hang():
 
     return tong_tien
 def thanh_toan(tien_khach_dua):
+    if not isinstance(tien_khach_dua, (int, float)):
+        return -1
     if not gio_hang:
         return -1
 
