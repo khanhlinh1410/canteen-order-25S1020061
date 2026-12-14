@@ -32,6 +32,9 @@ def them_vao_gio(ma_mon, so_luong):
     return True
 
 def xem_gio_hang():
+    if not gio_hang:
+        return 0
+
     tong_tien = 0
 
     for ma_mon, so_luong in gio_hang.items():
